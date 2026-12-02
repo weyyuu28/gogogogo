@@ -1,924 +1,629 @@
 # gogogogo
 
+
 <!DOCTYPE html>
-<html lang="zh-TW">
-
+<html lang="zh-Hant">
 <head>
-    <!-- 設定網頁使用繁體中文 -->
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>安心購物商城</title>
 
-    <!-- 讓網站能夠適應手機、平板及電腦 -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    <!-- 瀏覽器分頁顯示的名稱 -->
-    <title>Origin Mall｜安心購物商城</title>
+body {
+  margin: 0;
+  font-family: "Microsoft JhengHei", sans-serif;
+  background: #f3f7ff;
+  color: #203454;
+}
 
+header {
+  background: white;
+  padding: 20px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  box-shadow: 0 2px 10px #dce6f5;
+}
 
-    <!-- ========================= -->
-    <!-- CSS：負責網站外觀及排版 -->
-    <!-- ========================= -->
+.logo {
+  color: #246bc4;
+  font-size: 25px;
+  font-weight: bold;
+}
 
-    <style>
+header input {
+  width: 250px;
+  padding: 12px;
+  border: 1px solid #cbdcf5;
+  border-radius: 25px;
+}
 
-        /* 所有元素都使用相同的尺寸計算方式 */
-        * {
-            box-sizing: border-box;
-        }
+.banner {
+  margin: 25px auto;
+  width: 90%;
+  padding: 35px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #d9edff, #e8e6ff);
+}
 
-        /* 設定整個網頁的基本外觀 */
-        body {
-            margin: 0;
-            font-family: Arial, "Microsoft JhengHei", sans-serif;
-            background: #f5f8fc;
-            color: #333;
-        }
+.banner h1 {
+  color: #205a9c;
+  font-size: 32px;
+}
 
-        /* ===== 網站最上方標題區 ===== */
+.banner p {
+  font-size: 17px;
+}
 
-        header {
-            background: white;
-            padding: 20px 8%;
+.container {
+  width: 90%;
+  margin: auto;
+}
 
-            /* 讓 LOGO 和購物車左右排列 */
-            display: flex;
+.filter {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px #dce6f5;
+}
 
-            /* 將兩者分別放在左右兩側 */
-            justify-content: space-between;
+.filter h2 {
+  margin-top: 0;
+}
 
-            /* 垂直方向置中 */
-            align-items: center;
+select, button {
+  padding: 12px;
+  border-radius: 9px;
+  border: 1px solid #cbdcf5;
+  font-size: 15px;
+}
 
-            box-shadow: 0 2px 8px #ddd;
-        }
+select {
+  margin: 5px;
+  min-width: 160px;
+  background: white;
+}
 
-        /* 網站 LOGO 的樣式 */
-        .logo {
-            font-size: 25px;
-            font-weight: bold;
-            color: #3184c7;
-        }
+button {
+  background: #2875d1;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
 
-        /* 購物車按鈕的樣式 */
-        .cart-button {
-            background: #3184c7;
-            color: white;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 8px;
+button:hover {
+  background: #175aa9;
+}
 
-            /* 滑鼠移上去時變成手指 */
-            cursor: pointer;
-        }
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
 
+.product {
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #dce6f5;
+}
 
-        /* ===== 首頁介紹區 ===== */
+.product img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  border-radius: 10px;
+}
 
-        .banner {
-            margin: 30px auto;
-            width: 84%;
-            padding: 45px 30px;
-            background: #e3f2ff;
-            border-radius: 15px;
-            text-align: center;
-        }
+.product h3 {
+  margin-bottom: 5px;
+}
 
-        /* 首頁標題顏色 */
-        .banner h1 {
-            color: #276da8;
-        }
+.price {
+  color: #ed761b;
+  font-size: 21px;
+  font-weight: bold;
+}
 
+.origin {
+  color: #26865d;
+  font-size: 14px;
+  margin: 10px 0;
+}
 
-        /* ===== 商品搜尋及出貨地篩選區 ===== */
+.cart {
+  background: white;
+  margin: 35px 0;
+  padding: 22px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #dce6f5;
+}
 
-        .filter {
-            width: 84%;
-            margin: 25px auto;
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #e5eaf2;
+  padding: 12px 0;
+}
 
-            /* 搜尋框和下拉選單並排 */
-            display: flex;
+.cart-item button {
+  padding: 7px 11px;
+}
 
-            /* 設定兩個元素之間的距離 */
-            gap: 12px;
+.total {
+  text-align: right;
+  font-size: 23px;
+  color: #ed761b;
+  font-weight: bold;
+}
 
-            /* 空間不足時自動換行 */
-            flex-wrap: wrap;
-        }
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #203f6b;
+  color: white;
+  margin-top: 40px;
+}
 
-        /* 搜尋框與下拉選單的共同樣式 */
-        input, select {
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-size: 15px;
-        }
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    align-items: stretch;
+  }
 
-        /* 搜尋框會自動延伸 */
-        input {
-            flex: 1;
-            min-width: 180px;
-        }
+  header input {
+    width: 100%;
+  }
 
+  .banner h1 {
+    font-size: 24px;
+  }
 
-        /* ===== 商品展示區 ===== */
-
-        .container {
-            width: 84%;
-            margin: auto;
-        }
-
-        /* 商品排列方式 */
-        .products {
-            display: grid;
-
-            /* 每個商品卡片至少 220px */
-            /* 空間不足時自動換行 */
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-
-            gap: 22px;
-            margin-top: 20px;
-        }
-
-        /* 每一個商品卡片 */
-        .product {
-            background: white;
-            padding: 18px;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px #ddd;
-        }
-
-        /* 商品圖片 */
-        .product img {
-            width: 100%;
-            height: 170px;
-
-            /* 圖片自動填滿指定範圍 */
-            object-fit: cover;
-
-            border-radius: 8px;
-        }
-
-        /* 商品價格 */
-        .price {
-            color: #e47754;
-            font-size: 21px;
-            font-weight: bold;
-        }
-
-        /* 商品出貨地標籤 */
-        .origin {
-            background: #e9f3ff;
-            color: #276da8;
-            padding: 6px;
-            border-radius: 5px;
-            font-size: 13px;
-            margin: 8px 0;
-        }
-
-        /* 商品來源提醒文字 */
-        .warning {
-            color: #a66b16;
-            font-size: 12px;
-            margin: 8px 0;
-        }
-
-        /* 加入購物車按鈕 */
-        .add-button {
-            width: 100%;
-            padding: 11px;
-            background: #3184c7;
-            color: white;
-            border: none;
-            border-radius: 7px;
-            cursor: pointer;
-        }
-
-        /* 滑鼠移到按鈕上時降低透明度 */
-        button:hover {
-            opacity: 0.85;
-        }
-
-
-        /* ===== 購物車區域 ===== */
-
-        .cart-section {
-            width: 84%;
-            margin: 40px auto;
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-        }
-
-        /* 購物車中的單項商品 */
-        .cart-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            padding: 15px 0;
-            border-bottom: 1px solid #eee;
-            flex-wrap: wrap;
-        }
-
-        /* 購物車內的按鈕 */
-        .cart-item button {
-            padding: 5px 10px;
-            cursor: pointer;
-        }
-
-        /* 購物車總金額 */
-        .total {
-            text-align: right;
-            font-size: 22px;
-            color: #e47754;
-            font-weight: bold;
-            margin-top: 20px;
-        }
-
-        /* 結帳按鈕 */
-        .checkout {
-            background: #3184c7;
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 8px;
-            cursor: pointer;
-            float: right;
-        }
-
-
-        /* ===== 網頁最下方 ===== */
-
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #888;
-        }
-
-
-        /* ===== 手機版排版 ===== */
-
-        /* 當螢幕寬度小於 600px 時執行 */
-        @media (max-width: 600px) {
-
-            header {
-                padding: 15px 5%;
-            }
-
-            .banner, .filter, .container,
-            .cart-section {
-                width: 92%;
-            }
-
-            .banner {
-                padding: 25px 15px;
-            }
-        }
-
-    </style>
-
+  .cart-item {
+    flex-wrap: wrap;
+  }
+}
+</style>
 </head>
-
 
 <body>
 
-    <!-- ========================= -->
-    <!-- HTML：建立網頁內容 -->
-    <!-- ========================= -->
+<!-- 網站上方標題 -->
+<header>
+  <div class="logo">🛍️ 安心購物商城</div>
+  <input id="searchInput"
+         type="text"
+         placeholder="搜尋商品名稱..."
+         oninput="showProducts()">
+  <div>🛒 購物車：<span id="cartCount">0</span> 件</div>
+</header>
 
+<!-- 網站介紹 -->
+<section class="banner">
+  <h1>🛡️ 安心購物・來源透明</h1>
+  <p>選擇你信任的出貨地，買得更放心！</p>
+  <p>商品出貨資訊清楚呈現，讓購物更安心。</p>
+</section>
 
-    <!-- 網站最上方標題 -->
-    <header>
+<main class="container">
 
-        <!-- 網站名稱 -->
-        <div class="logo">
-            Origin Mall
-        </div>
+  <!-- 縣市及行政區篩選 -->
+  <section class="filter">
+    <h2>📍 選擇商品出貨地</h2>
 
-        <!-- 點擊後移動到購物車 -->
-        <button class="cart-button"
-            onclick="goToCart()">
+    <label for="citySelect">縣市：</label>
+    <select id="citySelect" onchange="updateDistricts()">
+      <option value="">全部縣市</option>
+    </select>
 
-            🛒 購物車
+    <label for="districtSelect">區域：</label>
+    <select id="districtSelect" onchange="showProducts()">
+      <option value="">全部區域</option>
+    </select>
 
-            <!-- 顯示購物車商品總數 -->
-            <span id="cart-count">0</span>
+    <button onclick="resetFilter()">清除篩選</button>
 
-        </button>
+    <p id="filterText">目前顯示：全部商品</p>
+  </section>
 
-    </header>
+  <!-- 商品列表 -->
+  <h2>🔥 熱門商品</h2>
+  <section class="products" id="productList"></section>
 
+  <!-- 購物車 -->
+  <section class="cart" id="shoppingCart">
+    <h2>🛒 我的購物車</h2>
+    <div id="cartList">目前購物車是空的。</div>
+    <p class="total" id="totalPrice">總金額：$0</p>
+    <button onclick="checkout()">前往結帳</button>
+  </section>
 
-    <!-- 首頁介紹 -->
-    <section class="banner">
+</main>
 
-        <h1>安心購物，來源透明</h1>
+<footer>
+  安心購物商城 © 2026｜透明來源・安心選購
+</footer>
 
-        <p>清楚了解商品出貨地與商品產地</p>
+<script>
+
+// ====================================
+// 1. 台灣 22 個縣市及行政區資料
+// ====================================
 
-        <p>讓每一次購物都更加安心！</p>
+const taiwanAreas = {
+  "臺北市": "中正區,大同區,中山區,松山區,大安區,萬華區,信義區,士林區,北投區,內湖區,南港區,文山區",
 
-    </section>
+  "新北市": "板橋區,三重區,中和區,永和區,新莊區,新店區,土城區,蘆洲區,樹林區,汐止區,鶯歌區,三峽區,淡水區,瑞芳區,五股區,泰山區,林口區,八里區,金山區,萬里區,三芝區,石門區,雙溪區,貢寮區,平溪區,石碇區,深坑區,坪林區,烏來區",
 
+  "桃園市": "桃園區,中壢區,大溪區,楊梅區,蘆竹區,大園區,龜山區,八德區,龍潭區,平鎮區,新屋區,觀音區,復興區",
 
-    <!-- 商品搜尋及篩選 -->
-    <div class="filter">
+  "臺中市": "中區,東區,南區,西區,北區,西屯區,南屯區,北屯區,豐原區,東勢區,大甲區,清水區,沙鹿區,梧棲區,后里區,神岡區,潭子區,大雅區,新社區,石岡區,外埔區,大安區,烏日區,大肚區,龍井區,霧峰區,太平區,大里區,和平區",
 
-        <!-- 輸入文字時自動執行 showProducts() -->
-        <input
-            type="text"
-            id="search"
-            placeholder="搜尋商品名稱..."
-            oninput="showProducts()">
+  "臺南市": "中西區,東區,南區,北區,安平區,安南區,永康區,歸仁區,新化區,左鎮區,玉井區,楠西區,南化區,仁德區,關廟區,龍崎區,官田區,麻豆區,佳里區,西港區,七股區,將軍區,學甲區,北門區,新營區,後壁區,白河區,東山區,六甲區,下營區,柳營區,鹽水區,善化區,大內區,山上區,新市區,安定區",
 
-        <!-- 選擇不同出貨地時重新顯示商品 -->
-        <select
-            id="origin-filter"
-            onchange="showProducts()">
+  "高雄市": "新興區,前金區,苓雅區,鹽埕區,鼓山區,旗津區,前鎮區,三民區,楠梓區,小港區,左營區,仁武區,大社區,岡山區,路竹區,阿蓮區,田寮區,燕巢區,橋頭區,梓官區,彌陀區,永安區,湖內區,鳳山區,大寮區,林園區,鳥松區,大樹區,旗山區,美濃區,六龜區,內門區,杉林區,甲仙區,桃源區,那瑪夏區,茂林區,茄萣區",
 
-            <option value="全部">全部出貨地</option>
-            <option value="台灣">台灣出貨</option>
-            <option value="日本">日本出貨</option>
-            <option value="韓國">韓國出貨</option>
-            <option value="中國">中國出貨</option>
+  "基隆市": "仁愛區,信義區,中正區,中山區,安樂區,暖暖區,七堵區",
 
-        </select>
+  "新竹市": "東區,北區,香山區",
 
-    </div>
+  "嘉義市": "東區,西區",
 
+  "新竹縣": "竹北市,竹東鎮,新埔鎮,關西鎮,湖口鄉,新豐鄉,芎林鄉,橫山鄉,北埔鄉,寶山鄉,峨眉鄉,尖石鄉,五峰鄉",
 
-    <!-- 商品展示區 -->
-    <main class="container">
+  "苗栗縣": "苗栗市,苑裡鎮,通霄鎮,竹南鎮,頭份市,後龍鎮,卓蘭鎮,大湖鄉,公館鄉,銅鑼鄉,南庄鄉,頭屋鄉,三義鄉,西湖鄉,造橋鄉,三灣鄉,獅潭鄉,泰安鄉",
 
-        <h2>全部商品</h2>
+  "彰化縣": "彰化市,員林市,和美鎮,鹿港鎮,溪湖鎮,二林鎮,田中鎮,北斗鎮,花壇鄉,芬園鄉,大村鄉,永靖鄉,伸港鄉,線西鄉,福興鄉,秀水鄉,埔心鄉,埔鹽鄉,大城鄉,芳苑鄉,竹塘鄉,社頭鄉,二水鄉,田尾鄉,埤頭鄉,溪州鄉",
 
-        <!-- JavaScript 會將商品放進這個區域 -->
-        <div class="products" id="product-list"></div>
+  "南投縣": "南投市,埔里鎮,草屯鎮,竹山鎮,集集鎮,名間鄉,鹿谷鄉,中寮鄉,魚池鄉,國姓鄉,水里鄉,信義鄉,仁愛鄉",
 
-    </main>
+  "雲林縣": "斗六市,斗南鎮,虎尾鎮,西螺鎮,土庫鎮,北港鎮,古坑鄉,大埤鄉,莿桐鄉,林內鄉,二崙鄉,崙背鄉,麥寮鄉,東勢鄉,褒忠鄉,臺西鄉,元長鄉,四湖鄉,口湖鄉,水林鄉",
 
+  "嘉義縣": "太保市,朴子市,布袋鎮,大林鎮,民雄鄉,溪口鄉,新港鄉,六腳鄉,東石鄉,義竹鄉,鹿草鄉,水上鄉,中埔鄉,竹崎鄉,梅山鄉,番路鄉,大埔鄉,阿里山鄉",
 
-    <!-- 購物車區域 -->
-    <section class="cart-section" id="cart">
+  "屏東縣": "屏東市,潮州鎮,東港鎮,恆春鎮,萬丹鄉,長治鄉,麟洛鄉,九如鄉,里港鄉,鹽埔鄉,高樹鄉,萬巒鄉,內埔鄉,竹田鄉,新埤鄉,枋寮鄉,新園鄉,崁頂鄉,林邊鄉,南州鄉,佳冬鄉,琉球鄉,車城鄉,滿州鄉,枋山鄉,三地門鄉,霧臺鄉,瑪家鄉,泰武鄉,來義鄉,春日鄉,獅子鄉,牡丹鄉",
 
-        <h2>🛒 我的購物車</h2>
+  "宜蘭縣": "宜蘭市,羅東鎮,蘇澳鎮,頭城鎮,礁溪鄉,壯圍鄉,員山鄉,冬山鄉,五結鄉,三星鄉,大同鄉,南澳鄉",
 
-        <!-- 顯示已加入的商品 -->
-        <div id="cart-list">
-            尚未加入商品
-        </div>
+  "花蓮縣": "花蓮市,鳳林鎮,玉里鎮,新城鄉,吉安鄉,壽豐鄉,光復鄉,豐濱鄉,瑞穗鄉,富里鄉,秀林鄉,萬榮鄉,卓溪鄉",
 
-        <!-- 顯示總金額 -->
-        <div class="total">
+  "臺東縣": "臺東市,成功鎮,關山鎮,長濱鄉,池上鄉,東河鄉,鹿野鄉,卑南鄉,大武鄉,綠島鄉,太麻里鄉,海端鄉,延平鄉,金峰鄉,達仁鄉,蘭嶼鄉",
 
-            總金額：$
-
-            <span id="total">0</span>
-
-        </div>
-
-        <!-- 點擊後執行 checkout() -->
-        <button class="checkout" onclick="checkout()">
-            前往結帳
-        </button>
-
-        <!-- 清除 float 造成的排版影響 -->
-        <div style="clear:both"></div>
-
-    </section>
-
-
-    <!-- 網頁最下方 -->
-    <footer>
-
-        Origin Mall © 2026
-
-        <p>
-            商品來源資訊僅供參考，請購買前確認相關證明。
-        </p>
-
-    </footer>
-
-
-
-    <!-- ========================= -->
-    <!-- JavaScript：讓網站具有功能 -->
-    <!-- ========================= -->
-
-    <script>
-
-
-    // =================================
-    // 第一部分：建立商品資料
-    // =================================
-
-    // 使用陣列儲存所有商品
-    // 每個商品都是一個物件
-
-    const products = [
-
-        {
-            id: 1,                 // 商品編號
-            name: "日系文具組",     // 商品名稱
-            price: 350,            // 商品價格
-            origin: "日本",        // 出貨地
-            madeIn: "日本",        // 商品產地
-            seller: "Tokyo Shop",  // 賣家名稱
-            image: "https://placehold.co/400x300/e3f2ff/276da8?text=Stationery"
-        },
-
-        {
-            id: 2,
-            name: "韓國保養用品",
-            price: 580,
-            origin: "台灣",
-            madeIn: "韓國",
-            seller: "Beauty Shop",
-            image: "https://placehold.co/400x300/fce4ec/9c526c?text=Beauty"
-        },
-
-        {
-            id: 3,
-            name: "日本零食禮盒",
-            price: 420,
-            origin: "日本",
-            madeIn: "日本",
-            seller: "Japan Store",
-            image: "https://placehold.co/400x300/fff0d9/9a7136?text=Snacks"
-        },
-
-        {
-            id: 4,
-            name: "藍牙耳機",
-            price: 890,
-            origin: "中國",
-            madeIn: "中國",
-            seller: "Digital Shop",
-            image: "https://placehold.co/400x300/e5e7eb/526174?text=Earphones"
-        },
-
-        {
-            id: 5,
-            name: "台灣設計帆布包",
-            price: 450,
-            origin: "台灣",
-            madeIn: "台灣",
-            seller: "Taiwan Design",
-            image: "https://placehold.co/400x300/e4f1e8/477b59?text=Bag"
-        },
-
-        {
-            id: 6,
-            name: "韓系筆記本",
-            price: 280,
-            origin: "韓國",
-            madeIn: "韓國",
-            seller: "Korea Shop",
-            image: "https://placehold.co/400x300/f1e9ff/7755a5?text=Notebook"
-        }
-
-    ];
-
-
-    // =================================
-    // 第二部分：建立購物車
-    // =================================
-
-    // localStorage 可以讓瀏覽器保存資料
-    // getItem("cart")：讀取之前保存的購物車
-    // JSON.parse()：將文字轉回 JavaScript 資料
-
-    // 如果之前沒有購物車，就建立空陣列 []
-
-    let cart = JSON.parse(
-        localStorage.getItem("cart")
-    ) || [];
-
-
-    // =================================
-    // 第三部分：顯示商品
-    // =================================
-
-    function showProducts() {
-
-        // 找到 HTML 中 id 為 product-list 的區域
-        const list = document.getElementById("product-list");
-
-        // 取得使用者輸入的搜尋文字
-        // toLowerCase()：將英文字轉成小寫
-        const keyword = document.getElementById("search")
-            .value.toLowerCase();
-
-        // 取得使用者選擇的出貨地
-        const selectedOrigin =
-            document.getElementById("origin-filter").value;
-
-        // 先清空原本顯示的商品
-        list.innerHTML = "";
-
-
-        // filter()：篩選符合條件的商品
-        const filtered = products.filter(function(p) {
-
-            // 判斷商品名稱是否包含搜尋文字
-            const matchName =
-                p.name.toLowerCase().includes(keyword);
-
-            // 判斷商品出貨地是否符合選擇
-            const matchOrigin =
-                selectedOrigin === "全部" ||
-                p.origin === selectedOrigin;
-
-            // 必須同時符合名稱與出貨地
-            return matchName && matchOrigin;
-
-        });
-
-
-        // 如果沒有找到商品
-        if (filtered.length === 0) {
-
-            list.innerHTML = "<p>找不到符合的商品</p>";
-
-            // 結束這次函數，不繼續執行
-            return;
-        }
-
-
-        // forEach()：將符合條件的商品逐一顯示
-        filtered.forEach(function(p) {
-
-            // 使用 innerHTML 將商品資訊放入網頁
-            list.innerHTML += `
-
-                <div class="product">
-
-                    <img src="${p.image}" alt="${p.name}">
-
-                    <h3>${p.name}</h3>
-
-                    <div class="price">
-                        $${p.price}
-                    </div>
-
-                    <div class="origin">
-                        出貨地：${p.origin}
-                    </div>
-
-                    <p>商品產地：${p.madeIn}</p>
-
-                    <p>賣家：${p.seller}</p>
-
-                    <div class="warning">
-                        ⚠ 出貨地不代表商品為正品
-                    </div>
-
-                    <!-- 點擊時將商品編號傳給 addToCart -->
-                    <button class="add-button"
-                        onclick="addToCart(${p.id})">
-
-                        加入購物車
-
-                    </button>
-
-                </div>
-
-            `;
-
-        });
-
-    }
-
-
-    // =================================
-    // 第四部分：加入購物車
-    // =================================
-
-    function addToCart(id) {
-
-        // find()：尋找購物車中是否已經有這項商品
-        // p.id === id：比較商品編號是否相同
-
-        const item = cart.find(function(p) {
-
-            return p.id === id;
-
-        });
-
-
-        // 如果商品已經存在
-        if (item) {
-
-            // 原本商品數量加一
-            item.quantity++;
-
-        } else {
-
-            // 如果商品不存在
-            // push()：將新商品加入購物車
-
-            cart.push({
-
-                id: id,
-
-                quantity: 1
-
-            });
-
-        }
-
-
-        // 儲存購物車資料
-        saveCart();
-
-        // 重新顯示購物車
-        showCart();
-
-        // 提醒使用者成功加入
-        alert("成功加入購物車！");
-
-    }
-
-
-    // =================================
-    // 第五部分：顯示購物車
-    // =================================
-
-    function showCart() {
-
-        // 找到購物車的 HTML 區域
-        const list = document.getElementById("cart-list");
-
-        // total 用來計算總金額
-        let total = 0;
-
-        // count 用來計算商品總件數
-        let count = 0;
-
-
-        // 清空購物車原本的畫面
-        list.innerHTML = "";
-
-
-        // 如果購物車是空的
-        if (cart.length === 0) {
-
-            list.innerHTML = "尚未加入商品";
-
-        }
-
-
-        // 將購物車中的商品逐一處理
-        cart.forEach(function(item) {
-
-            // 根據購物車商品編號
-            // 找出完整的商品資料
-
-            const product = products.find(function(p) {
-
-                return p.id === item.id;
-
-            });
-
-
-            // 如果商品資料不存在，就跳過
-            if (!product) return;
-
-
-            // 計算單項商品的小計
-            // 單價乘以數量
-
-            const subtotal = product.price * item.quantity;
-
-
-            // 將小計加到總金額
-            total += subtotal;
-
-
-            // 計算商品總件數
-            count += item.quantity;
-
-
-            // 將商品顯示在購物車中
-            list.innerHTML += `
-
-                <div class="cart-item">
-
-                    <div>
-
-                        <strong>${product.name}</strong>
-
-                        <br>
-
-                        出貨地：${product.origin}
-
-                        <br>
-
-                        單價：$${product.price}
-
-                    </div>
-
-
-                    <div>
-
-                        <!-- 數量減一 -->
-                        <button onclick="changeQuantity(${item.id}, -1)">
-                            -
-                        </button>
-
-
-                        ${item.quantity}
-
-
-                        <!-- 數量加一 -->
-                        <button onclick="changeQuantity(${item.id}, 1)">
-                            +
-                        </button>
-
-
-                        <!-- 刪除商品 -->
-                        <button onclick="removeItem(${item.id})">
-                            刪除
-                        </button>
-
-                    </div>
-
-
-                    <!-- 顯示商品小計 -->
-                    <strong>$${subtotal}</strong>
-
-                </div>
-
-            `;
-
-        });
-
-
-        // 將計算好的總金額顯示在 HTML 中
-        document.getElementById("total").textContent = total;
-
-
-        // 將商品總件數顯示在右上角
-        document.getElementById("cart-count").textContent = count;
-
-    }
-
-
-    // =================================
-    // 第六部分：修改商品數量
-    // =================================
-
-    // id：商品編號
-    // amount：要增加或減少的數量
-
-    function changeQuantity(id, amount) {
-
-        // 尋找購物車中符合編號的商品
-        const item = cart.find(function(p) {
-
-            return p.id === id;
-
-        });
-
-
-        // 如果找不到商品就結束
-        if (!item) return;
-
-
-        // 修改商品數量
-        // amount = 1：數量加一
-        // amount = -1：數量減一
-
-        item.quantity += amount;
-
-
-        // 如果數量小於或等於零
-        // 就將商品刪除
-
-        if (item.quantity <= 0) {
-
-            removeItem(id);
-
-            return;
-
-        }
-
-
-        // 儲存修改後的購物車
-        saveCart();
-
-        // 更新購物車畫面
-        showCart();
-
-    }
-
-
-    // =================================
-    // 第七部分：刪除商品
-    // =================================
-
-    function removeItem(id) {
-
-        // filter()：保留編號不等於 id 的商品
-        // 也就是將指定商品排除
-
-        cart = cart.filter(function(p) {
-
-            return p.id !== id;
-
-        });
-
-
-        // 儲存刪除後的購物車
-        saveCart();
-
-        // 更新畫面
-        showCart();
-
-    }
-
-
-    // =================================
-    // 第八部分：保存購物車
-    // =================================
-
-    function saveCart() {
-
-        // localStorage.setItem()：保存資料
-        // JSON.stringify()：將 JavaScript 資料轉成文字
-
-        localStorage.setItem(
-
-            "cart",
-
-            JSON.stringify(cart)
-
-        );
-
-    }
-
-
-    // =================================
-    // 第九部分：前往購物車
-    // =================================
-
-    function goToCart() {
-
-        // 找到 id 為 cart 的區域
-        // scrollIntoView()：讓畫面移動到該區域
-
-        document.getElementById("cart").scrollIntoView({
-
-            behavior: "smooth"
-
-        });
-
-    }
-
-
-    // =================================
-    // 第十部分：結帳
-    // =================================
-
-    function checkout() {
-
-        // 如果購物車沒有商品
-        if (cart.length === 0) {
-
-            alert("購物車目前沒有商品！");
-
-            return;
-
-        }
-
-
-        // 取得畫面上顯示的總金額
-        // 顯示訂單金額
-
-        alert(
-
-            "訂單金額：$" +
-
-            document.getElementById("total").textContent +
-
-            "\n這是展示用網站，尚未連接真實付款系統。"
-
-        );
-
-    }
-
-
-    // =================================
-    // 第十一部分：啟動網站
-    // =================================
-
-    // 網頁開啟時先顯示全部商品
+  "澎湖縣": "馬公市,湖西鄉,白沙鄉,西嶼鄉,望安鄉,七美鄉",
+
+  "金門縣": "金城鎮,金湖鎮,金沙鎮,金寧鄉,烈嶼鄉,烏坵鄉",
+
+  "連江縣": "南竿鄉,北竿鄉,莒光鄉,東引鄉"
+};
+
+
+// ====================================
+// 2. 商品資料
+// ====================================
+
+// originCity 和 originDistrict 代表商品的出貨地。
+// 新增商品時，記得填入這兩個欄位。
+
+const products = [
+  {
+    id: 1,
+    name: "藍牙無線耳機",
+    price: 1990,
+    originCity: "臺北市",
+    originDistrict: "大安區",
+    image: "https://placehold.co/400x300/e4efff/246bc4?text=Headphones"
+  },
+  {
+    id: 2,
+    name: "保濕化妝水組",
+    price: 1280,
+    originCity: "臺中市",
+    originDistrict: "西屯區",
+    image: "https://placehold.co/400x300/e4efff/246bc4?text=Skincare"
+  },
+  {
+    id: 3,
+    name: "可愛造型玩偶",
+    price: 790,
+    originCity: "高雄市",
+    originDistrict: "左營區",
+    image: "https://placehold.co/400x300/e4efff/246bc4?text=Toy"
+  },
+  {
+    id: 4,
+    name: "日本草莓餅乾禮盒",
+    price: 499,
+    originCity: "桃園市",
+    originDistrict: "中壢區",
+    image: "https://placehold.co/400x300/e4efff/246bc4?text=Cookies"
+  },
+  {
+    id: 5,
+    name: "帆布購物袋",
+    price: 450,
+    originCity: "新北市",
+    originDistrict: "板橋區",
+    image: "https://placehold.co/400x300/e4efff/246bc4?text=Bag"
+  }
+];
+
+
+// ====================================
+// 3. 購物車資料
+// ====================================
+
+let cart = [];
+
+
+// ====================================
+// 4. 載入縣市選單
+// ====================================
+
+function loadCities() {
+  const citySelect = document.getElementById("citySelect");
+
+  Object.keys(taiwanAreas).forEach(city => {
+    const option = document.createElement("option");
+
+    option.value = city;
+    option.textContent = city;
+
+    citySelect.appendChild(option);
+  });
+}
+
+
+// ====================================
+// 5. 根據縣市更新行政區選單
+// ====================================
+
+function updateDistricts() {
+  const city = document.getElementById("citySelect").value;
+  const districtSelect = document.getElementById("districtSelect");
+
+  // 清除原本的行政區選項
+  districtSelect.innerHTML =
+    '<option value="">全部區域</option>';
+
+  // 如果沒有選縣市，就顯示全部商品
+  if (!city) {
     showProducts();
+    return;
+  }
 
-    // 網頁開啟時讀取並顯示購物車
-    showCart();
+  // 取得該縣市的行政區
+  const districts = taiwanAreas[city].split(",");
+
+  districts.forEach(district => {
+    const option = document.createElement("option");
+
+    option.value = district;
+    option.textContent = district;
+
+    districtSelect.appendChild(option);
+  });
+
+  showProducts();
+}
 
 
-    </script>
+// ====================================
+// 6. 顯示及篩選商品
+// ====================================
+
+function showProducts() {
+  const city = document.getElementById("citySelect").value;
+  const district = document.getElementById("districtSelect").value;
+  const keyword = document.getElementById("searchInput").value.trim();
+
+  const productList = document.getElementById("productList");
+
+  // 根據縣市、行政區及商品名稱篩選
+  const filteredProducts = products.filter(product => {
+
+    const matchCity =
+      city === "" || product.originCity === city;
+
+    const matchDistrict =
+      district === "" || product.originDistrict === district;
+
+    const matchName =
+      product.name.includes(keyword);
+
+    return matchCity && matchDistrict && matchName;
+  });
+
+  productList.innerHTML = "";
+
+  // 沒有符合的商品
+  if (filteredProducts.length === 0) {
+    productList.innerHTML = "<p>找不到符合條件的商品。</p>";
+  }
+
+  // 逐一顯示商品
+  filteredProducts.forEach(product => {
+    productList.innerHTML += `
+      <article class="product">
+        <img src="${product.image}" alt="${product.name}">
+
+        <h3>${product.name}</h3>
+
+        <div class="price">
+          $${product.price.toLocaleString()}
+        </div>
+
+        <div class="origin">
+          📍 出貨地：${product.originCity}
+          ${product.originDistrict}
+        </div>
+
+        <button onclick="addToCart(${product.id})">
+          🛒 加入購物車
+        </button>
+      </article>
+    `;
+  });
+
+  // 更新目前篩選狀態
+  document.getElementById("filterText").textContent =
+    "目前顯示：" +
+    (city || "全部縣市") +
+    " " +
+    (district || "全部區域");
+}
+
+
+// ====================================
+// 7. 清除篩選
+// ====================================
+
+function resetFilter() {
+  document.getElementById("citySelect").value = "";
+  document.getElementById("districtSelect").innerHTML =
+    '<option value="">全部區域</option>';
+
+  document.getElementById("searchInput").value = "";
+
+  showProducts();
+}
+
+
+// ====================================
+// 8. 加入購物車
+// ====================================
+
+function addToCart(id) {
+  const product = products.find(item => item.id === id);
+
+  const existingItem = cart.find(item => item.id === id);
+
+  if (existingItem) {
+    existingItem.quantity++;
+  } else {
+    cart.push({
+      ...product,
+      quantity: 1
+    });
+  }
+
+  showCart();
+}
+
+
+// ====================================
+// 9. 顯示購物車
+// ====================================
+
+function showCart() {
+  const cartList = document.getElementById("cartList");
+
+  let total = 0;
+  let count = 0;
+
+  cartList.innerHTML = "";
+
+  if (cart.length === 0) {
+    cartList.textContent = "目前購物車是空的。";
+  }
+
+  cart.forEach(item => {
+    const subtotal = item.price * item.quantity;
+
+    total += subtotal;
+    count += item.quantity;
+
+    cartList.innerHTML += `
+      <div class="cart-item">
+        <div>
+          <strong>${item.name}</strong>
+          <br>
+          <small>
+            出貨地：${item.originCity}${item.originDistrict}
+          </small>
+          <br>
+          $${item.price.toLocaleString()} × ${item.quantity}
+        </div>
+
+        <div>
+          <button onclick="changeQuantity(${item.id}, -1)">－</button>
+          <button onclick="changeQuantity(${item.id}, 1)">＋</button>
+          <button onclick="removeItem(${item.id})">刪除</button>
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById("totalPrice").textContent =
+    "總金額：$" + total.toLocaleString();
+
+  document.getElementById("cartCount").textContent = count;
+}
+
+
+// ====================================
+// 10. 修改商品數量
+// ====================================
+
+function changeQuantity(id, amount) {
+  const item = cart.find(item => item.id === id);
+
+  if (!item) return;
+
+  item.quantity += amount;
+
+  // 數量不能小於 1
+  if (item.quantity < 1) {
+    item.quantity = 1;
+  }
+
+  showCart();
+}
+
+
+// ====================================
+// 11. 刪除商品
+// ====================================
+
+function removeItem(id) {
+  cart = cart.filter(item => item.id !== id);
+
+  showCart();
+}
+
+
+// ====================================
+// 12. 結帳
+// ====================================
+
+function checkout() {
+  if (cart.length === 0) {
+    alert("購物車目前沒有商品！");
+    return;
+  }
+
+  alert("這是展示版結帳功能，尚未連接真實付款系統。");
+}
+
+
+// ====================================
+// 13. 啟動網站
+// ====================================
+
+loadCities();
+showProducts();
+showCart();
+
+</script>
 
 </body>
 </html>
+
